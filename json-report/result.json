@@ -1,0 +1,259 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Ginger_Solution_New\\playwright\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "./tests/practice/39Reporter.spec.ts"
+    ],
+    "configFile": "C:\\Ginger_Solution_New\\playwright\\playwright.config.ts",
+    "rootDir": "C:/Ginger_Solution_New/playwright/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Ginger_Solution_New/playwright/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Ginger_Solution_New/playwright/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "html",
+        {
+          "open": "always",
+          "outputFolder": "html-report"
+        }
+      ],
+      [
+        "list",
+        null
+      ],
+      [
+        "line",
+        null
+      ],
+      [
+        "dot",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "json-report/result.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "junit-report/result.xml"
+        }
+      ],
+      [
+        "C:\\Ginger_Solution_New\\playwright\\node_modules\\allure-playwright\\dist\\cjs\\index.js",
+        null
+      ],
+      [
+        "C:\\Ginger_Solution_New\\playwright\\my-custom-reporter.ts",
+        {
+          "customOption": "some value"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "practice\\39Reporter.spec.ts",
+      "file": "practice/39Reporter.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "validate logo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5075,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-20T13:12:52.650Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e2b216ff010ba150c249-98325d627cdc0c5d153e",
+          "file": "practice/39Reporter.spec.ts",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "validate title",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2377,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-20T13:12:59.785Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e2b216ff010ba150c249-b05f6a28a1dab67a6e99",
+          "file": "practice/39Reporter.spec.ts",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "Search Product and Validate product",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9145,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2 a').first()\nExpected substring: \u001b[32m\"\u001b[7ml\u001b[27maptop\u001b[7m1\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7m14.1-inch L\u001b[27maptop\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2 a').first()\u001b[22m\n\u001b[2m    13 × locator resolved to <a href=\"/141-inch-laptop\">14.1-inch Laptop</a>\u001b[22m\n\u001b[2m       - unexpected value \"14.1-inch Laptop\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2 a').first()\nExpected substring: \u001b[32m\"\u001b[7ml\u001b[27maptop\u001b[7m1\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7m14.1-inch L\u001b[27maptop\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2 a').first()\u001b[22m\n\u001b[2m    13 × locator resolved to <a href=\"/141-inch-laptop\">14.1-inch Laptop</a>\u001b[22m\n\u001b[2m       - unexpected value \"14.1-inch Laptop\"\u001b[22m\n\n    at C:\\Ginger_Solution_New\\playwright\\tests\\practice\\39Reporter.spec.ts:23:45",
+                    "location": {
+                      "file": "C:\\Ginger_Solution_New\\playwright\\tests\\practice\\39Reporter.spec.ts",
+                      "column": 45,
+                      "line": 23
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 21 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m\".search-box-text\"\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m\"laptop\"\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m6000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m\"input[value='Search']\"\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m\"h2 a\"\u001b[39m)\u001b[33m.\u001b[39mnth(\u001b[35m0\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m\"laptop1\"\u001b[39m\u001b[33m,\u001b[39m { ignoreCase\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m\n \u001b[90m 26 |\u001b[39m \u001b[90m// npx playwright test --headed\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Ginger_Solution_New\\playwright\\tests\\practice\\39Reporter.spec.ts",
+                        "column": 45,
+                        "line": 23
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h2 a').first()\nExpected substring: \u001b[32m\"\u001b[7ml\u001b[27maptop\u001b[7m1\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7m14.1-inch L\u001b[27maptop\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h2 a').first()\u001b[22m\n\u001b[2m    13 × locator resolved to <a href=\"/141-inch-laptop\">14.1-inch Laptop</a>\u001b[22m\n\u001b[2m       - unexpected value \"14.1-inch Laptop\"\u001b[22m\n\n\n\u001b[0m \u001b[90m 21 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m\".search-box-text\"\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m\"laptop\"\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m6000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m\"input[value='Search']\"\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m\"h2 a\"\u001b[39m)\u001b[33m.\u001b[39mnth(\u001b[35m0\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m\"laptop1\"\u001b[39m\u001b[33m,\u001b[39m { ignoreCase\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m\n \u001b[90m 26 |\u001b[39m \u001b[90m// npx playwright test --headed\u001b[39m\u001b[0m\n\u001b[2m    at C:\\Ginger_Solution_New\\playwright\\tests\\practice\\39Reporter.spec.ts:23:45\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-20T13:13:02.196Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Ginger_Solution_New\\playwright\\test-results\\practice-39Reporter-Search-Product-and-Validate-product-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\Ginger_Solution_New\\playwright\\test-results\\practice-39Reporter-Search-Product-and-Validate-product-chromium\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Ginger_Solution_New\\playwright\\test-results\\practice-39Reporter-Search-Product-and-Validate-product-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Ginger_Solution_New\\playwright\\tests\\practice\\39Reporter.spec.ts",
+                    "column": 45,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e2b216ff010ba150c249-a39f17de85cbb226df0b",
+          "file": "practice/39Reporter.spec.ts",
+          "line": 19,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-20T13:12:51.479Z",
+    "duration": 21200.712,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

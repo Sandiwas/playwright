@@ -1,0 +1,56 @@
+<testsuites id="" name="" tests="3" failures="1" skipped="0" errors="0" time="21.200712">
+<testsuite name="practice\39Reporter.spec.ts" timestamp="2026-11-20T13:12:51.563Z" hostname="chromium" tests="3" failures="1" skipped="0" time="16.597" errors="0">
+<testcase name="validate logo" classname="practice\39Reporter.spec.ts" time="5.075">
+</testcase>
+<testcase name="validate title" classname="practice\39Reporter.spec.ts" time="2.377">
+</testcase>
+<testcase name="Search Product and Validate product" classname="practice\39Reporter.spec.ts" time="9.145">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\practice-39Reporter-Search-Product-and-Validate-product-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results\practice-39Reporter-Search-Product-and-Validate-product-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results\practice-39Reporter-Search-Product-and-Validate-product-chromium\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toContainText(expected) failed" type="expect.toContainText">
+<![CDATA[  [chromium] › practice\39Reporter.spec.ts:19:1 › Search Product and Validate product ──────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('h2 a').first()
+    Expected substring: "laptop1"
+    Received string:    "14.1-inch Laptop"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('h2 a').first()
+        13 × locator resolved to <a href="/141-inch-laptop">14.1-inch Laptop</a>
+           - unexpected value "14.1-inch Laptop"
+
+
+      21 |   await page.locator(".search-box-text").fill("laptop", { timeout: 6000 });
+      22 |   await page.locator("input[value='Search']").click();
+    > 23 |   await expect(page.locator("h2 a").nth(0)).toContainText("laptop1", { ignoreCase: true });
+         |                                             ^
+      24 | });
+      25 |
+      26 | // npx playwright test --headed
+        at C:\Ginger_Solution_New\playwright\tests\practice\39Reporter.spec.ts:23:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\practice-39Reporter-Search-Product-and-Validate-product-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\practice-39Reporter-Search-Product-and-Validate-product-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\practice-39Reporter-Search-Product-and-Validate-product-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>

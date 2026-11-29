@@ -1,0 +1,92 @@
+Interview Answer
+What is playwright ?
+Playwright fixtures are ready-made objects that Playwright creates and manages automatically. Internally, the browser fixture launches the browser, 
+the context fixture creates a new browser session, and the page fixture opens a new tab. After the test completes, Playwright automatically cleans up these resources.
+
+1 Browser (Edge)
+   │
+   └── 1 Context (Session)
+         │
+         ├── Page 1 (Tab)
+         ├── Page 2 (Tab)
+         ├── Page 3 (Tab)
+         └── Page 4 (Tab)
+
+
+         
+ 4. What is the Browser Fixture?
+Answer:
+browser gives access to the browser instance and is used to launch the browser and create multiple browser contexts.
+
+TypeScript
+import { test } from '@playwright/test';
+ 
+test('browser fixture example', async ({ browser }) => {
+const context1 = await browser.newContext();
+const context2 = await browser.newContext();
+ 
+const page1 = await context1.newPage();
+const page2 = await context2.newPage();
+ 
+await page1.goto('https://playwright.dev');
+await page2.goto('https://www.google.com');
+});
+
+
+5. What is the Context Fixture?
+
+Answer:
+context gives access to a browser session and is used to create isolated sessions with separate cookies and storage.
+
+TypeScript
+import { test } from '@playwright/test';
+ 
+test('context fixture example', async ({ context }) => {
+const page = await context.newPage();
+ 
+await page.goto('https://playwright.dev');
+});
+
+
+6. What is the Page Fixture?
+
+Answer:
+page gives access to a browser tab and is used to interact with the application, such as clicking, typing, and validating elements.
+
+TypeScript
+import { test, expect } from '@playwright/test';
+ 
+test('page fixture example', async ({ page }) => {
+await page.goto('https://playwright.dev');
+ 
+await expect(page).toHaveTitle(/Playwright/);
+});
+
+
+7. What is the Request Fixture?
+
+Answer:
+
+request gives access to API requests and is used to perform API testing without opening a browser.
+
+TypeScript
+import { test, expect } from '@playwright/test';
+ 
+test('request fixture example', async ({ request }) => {
+const response = await request.get(
+'https://jsonplaceholder.typicode.com/posts/1'
+);
+ 
+expect(response.ok()).toBeTruthy();
+});
+Easy Interview Memory Trick
+Plain Text
+browser → Browser instance
+context → Browser session
+page → Browser tab
+request → API client
+
+Browser → Context → Page (Hierarchy) ✅
+
+Provide your feedback on BizChat
+Add POST and DELETE examples

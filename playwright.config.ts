@@ -70,7 +70,7 @@ export default defineConfig({
   //   ['./my-custom-reporter.ts', { customOption: 'some value' }]
   // ],
 
-//reporter : [ ['./my-custom-reporter.ts', { customOption: 'some value' }]],
+  //reporter : [ ['./my-custom-reporter.ts', { customOption: 'some value' }]],
 
   /*   reporter: [
     ["html"],
@@ -117,9 +117,7 @@ export default defineConfig({
     //viewport:{width:1200,height:800},
     //proxy:{server:'https://myproxy.com:3245'},
     ignoreHTTPSErrors: false,
-    launchOptions: {
-      args: ["--start-maximized"],
-    },
+    launchOptions: {args: ["--start-maximized"]},
   },
   //---------------------------------------------------------------------------------------------------------------------------
 
@@ -132,29 +130,29 @@ export default defineConfig({
         channel: "chrome",
       },
     },
-
     // {
     //   name: "firefox",
     //   use: {
     //     ...devices["Desktop Firefox"],
     //   },
     // },
-
     // {
     //   name: "webkit",
     //   use: { ...devices["Desktop Safari"] },
     // },
-
     /* Test against mobile viewports. */
     // {
     //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
+    //   use: { ...devices['Pixel 5'] ,browserName: "chromium"},
+    // },
+    //  {
+    //   name: 'Mobile Safari',
+    //   use: { ...devices['iPhone 12'], browserName: "webkit"},
     // },
     // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
+    //   name: "Mobile firefox",
+    //   use: { ...devices["iPhone 12"], browserName: "firefox" },
     // },
-
     /* Test against branded browsers. */
     // {
     //   name: 'Microsoft Edge',
