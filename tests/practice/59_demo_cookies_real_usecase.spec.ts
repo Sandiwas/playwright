@@ -5,6 +5,7 @@ test.describe.configure({ mode: "serial" });
 
 const cookieFile = "./storageData/cookies.data.json";
 const appUrl = "https://sdetqa.vercel.app/login_app";
+
 test("Login and save cookies", async () => {
   const browser = await chromium.launch();
   const context = await browser.newContext();
