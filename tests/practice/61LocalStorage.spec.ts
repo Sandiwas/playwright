@@ -1,6 +1,7 @@
 import { chromium, test } from "@playwright/test";
 
 async function saveLocalStorage(usename: string, password: string, filePath: string) {
+  
   const browser = await chromium.launch({ headless: false });
   const context = await browser.newContext();
   const page = await context.newPage();
@@ -50,8 +51,8 @@ async function saveCooieStorage(usename: string, password: string, filePath: str
   browser.close();
 }
 
-// saveLocalStorage("admin", "admin123", "./storageData/localData.json");
-// saveCooieStorage("admin", "admin123", "./storageData/CookiesData.json");
+ //await saveLocalStorage("admin", "admin123", "./storageData/localData.json");
+//await  saveCooieStorage("admin", "admin123", "./storageData/CookiesData.json");
 
 await saveLocalStorage("testuser", "testuser123", "./storageData/localDataUser.json");
 await saveCooieStorage("testuser", "testuser123", "./storageData/CookiesDataUser.json");
