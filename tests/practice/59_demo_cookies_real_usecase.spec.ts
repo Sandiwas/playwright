@@ -21,7 +21,7 @@ test("Login and save cookies", async () => {
 
   const cookies = await context.cookies();
 
-  fs.writeFileSync(cookieFile, JSON.stringify(cookies, null, 2));
+  fs.writeFileSync(cookieFile,JSON .stringify(cookies, null, 2));
 
   console.log("cookies save successfully");
   await page.waitForTimeout(5000);
