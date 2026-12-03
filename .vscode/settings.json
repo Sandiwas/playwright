@@ -7,6 +7,14 @@
     }
   ],
   "editor.formatOnType": false,
-  "editor.formatOnSave": false,
-  "js/ts.tsdk.path": "node_modules\\typescript"
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "js/ts.tsdk.path": "node_modules\\typescript",
+  "jdk.format.options": {},
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "TypeScriptTeam.native-preview"
+  }
 }

@@ -8,12 +8,12 @@ import fs from "fs";
 
 test("create post request using json file", async ({ request }) => {
   const jsonPath = "testData/post_request_body.json";
-  
+
   const requestBody: any = JSON.parse(fs.readFileSync(jsonPath, "utf-8"));
   const resopnse = await request.post("/booking", { data: requestBody });
-  
+
   console.log(resopnse);
-  
+
   const responseBody = await resopnse.json();
   console.log(responseBody);
 

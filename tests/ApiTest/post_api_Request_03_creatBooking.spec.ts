@@ -3,6 +3,7 @@ import { faker } from "@faker-js/faker";
 import { DateTime } from "luxon";
 import { json } from "node:stream/consumers";
 test("create post request using faker data", async ({ request }) => {
+  
   const firstname = faker.person.firstName();
   const lastname = faker.person.lastName();
   const totalprice = faker.number.int({ min: 100, max: 5000 });
@@ -12,7 +13,7 @@ test("create post request using faker data", async ({ request }) => {
   const checkoutDate = DateTime.now().plus({ day: 5 }).toFormat("yyyy-MM-dd");
   const additionalneeds = "Breakfast";
 
-  const requestBody = {
+  const requestBody : any = {
     firstname: firstname,
     lastname: lastname,
     totalprice: totalprice,
@@ -64,3 +65,5 @@ test("create post request using faker data", async ({ request }) => {
     checkout: requestBody.bookingdates.checkout,
   });
 });
+
+

@@ -7,9 +7,9 @@ import { test, expect } from "@playwright/test";
     Add url to playwright.config.ts file
         baseURL: 'https://restful-booker.herokuapp.com'
     */
-
+const BASE_URL = "https://restful-booker.herokuapp.com";
 test("create post request using static body", async ({ request }) => {
-  const requestBody: any ={
+  const requestBody: any = {
     firstname: "Jim",
     lastname: "Brown",
     totalprice: 111,
@@ -19,7 +19,7 @@ test("create post request using static body", async ({ request }) => {
       checkout: "2019-01-01",
     },
     additionalneeds: "Breakfast",
-  }
+  };
 
   // send post request
   const response = await request.post("/booking", { data: requestBody });
@@ -32,6 +32,7 @@ test("create post request using static body", async ({ request }) => {
 
   //validate status
   expect(response.status()).toBe(200);
+  expect(response.statusText()).toBe("OK");
   expect(response.ok()).toBeTruthy();
 
   //validate response body attributes
@@ -45,7 +46,7 @@ test("create post request using static body", async ({ request }) => {
   expect(responseBody).toHaveProperty("booking.bookingdates.checkin");
   expect(responseBody).toHaveProperty("booking.bookingdates.checkout");
 
-      //validate booking details
+  //validate booking details
   const booking = responseBody.booking;
 
   expect(booking).toMatchObject({
@@ -56,8 +57,7 @@ test("create post request using static body", async ({ request }) => {
     additionalneeds: "Breakfast",
   });
 
-
-      //validate booking dates (nested json object)
+  //validate booking dates (nested json object)
   expect(booking.bookingdates).toMatchObject({
     checkin: "2018-01-01",
     checkout: "2019-01-01",

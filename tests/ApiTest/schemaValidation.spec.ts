@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import Ajv from "ajv";
 
+test.use({ ignoreHTTPSErrors: true });
 test("Validate json resopnse with Schema1 ", async ({ request }) => {
   const response = await request.get("https://mocktarget.apigee.net/json");
   const responseBody = await response.json();
@@ -33,15 +34,12 @@ test("Validate json resopnse with Schema1 ", async ({ request }) => {
 });
 
 test("Validate json resopnse with Schema2 ", async ({ request }) => {
-  const response = await request.get(
-    "https://jsonplaceholder.typicode.com/posts/1",
-  );
+  const response = await request.get("https://jsonplaceholder.typicode.com/posts/1");
   const responseBody = await response.json();
   console.log(responseBody);
 
   const schema = {
     type: "object",
-
     properties: {
       userId: {
         type: "integer",

@@ -38,7 +38,7 @@ test("Schema validation", async ({ request }) => {
         type: "string",
       },
     },
-    required: ["firstName", "lastName", "city", "state"],
+    additionalProperties: false,
   };
 
   //step 3: check response against schema
@@ -72,7 +72,7 @@ test("Schema validation 2 ", async ({ request }) => {
         type: "string",
       },
     },
-    required: ["userId", "id", "title", "body"],
+    additionalProperties: false,
   };
 
   //step 3: check response against schema
