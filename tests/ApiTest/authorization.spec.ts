@@ -97,7 +97,6 @@ test("Verify API Key 2nd Authentication", async ({ request }) => {
   expect(apiKeyAuthResponse.status()).toBe(200);
 });
 
-// email : wasekarsandip@gmail.com
-// pass :Sandy10@10
+
 ///https://api.openweathermap.org/data/2.5/weather
 //http://api.weatherapi.com/v1/current.json
