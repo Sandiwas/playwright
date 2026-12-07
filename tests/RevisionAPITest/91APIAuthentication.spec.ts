@@ -11,6 +11,7 @@ import { describe } from "node:test";
 test.describe.configure({ mode: "serial" });
 
 test.use({ ignoreHTTPSErrors: true });
+
 test("No auth ", async ({ request }) => {
   const response = await request.get(`https://jsonplaceholder.typicode.com/posts/1`);
   const responseBody = await response.json();
