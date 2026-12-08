@@ -144,27 +144,26 @@ test("request with timeout", async ({ request }) => {
 
 // 9: Response Headers
 
-test("response headers",async({request})=>{
+test("response headers", async ({ request }) => {
   const response = await request.get("https://jsonplaceholder.typicode.com/posts/1");
   const headres = response.headers();
   console.log(headres);
-  expect(headres['content-type']).toContain('application/json')
-  
+  expect(headres["content-type"]).toContain("application/json");
 });
 
 // 10: Response Body Types
 
-test("response body types",async({request})=>{
+test("response body types", async ({ request }) => {
   const response = await request.get("https://jsonplaceholder.typicode.com/posts/1");
 
   const jsonResponseBody = await response.json();
   expect(jsonResponseBody.id).toBe(1);
   console.log(jsonResponseBody);
-  
+
   // Text
-    const response2 = await request.get("https://jsonplaceholder.typicode.com/posts/1");
-        const response2Text = await response2.text();
-        console.log(response2Text);
-        
-        expect(response2Text).toContain("id");
+  const response2 = await request.get("https://jsonplaceholder.typicode.com/posts/1");
+  const response2Text = await response2.text();
+  console.log(response2Text);
+
+  expect(response2Text).toContain("id");
 });
