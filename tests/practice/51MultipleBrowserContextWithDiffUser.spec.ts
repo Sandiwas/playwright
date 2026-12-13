@@ -7,7 +7,7 @@ test("multiple context with differnet user", async () => {
   const context_standerd = await browser.newContext();
 
   const adminPage = await context_admin.newPage();
-  const standerdPage = await context_admin.newPage();
+  const standerdPage = await context_standerd.newPage();
 
   await adminPage.goto("https://www.saucedemo.com/");
   await standerdPage.goto("https://www.saucedemo.com/");
