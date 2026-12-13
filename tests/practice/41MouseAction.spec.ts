@@ -93,3 +93,18 @@ test("Range slider", async ({ page }) => {
   console.log(point);
   await expect(page.locator("#sliderVal")).toHaveText("50");
 });
+
+
+/* 
+page.once("dialog", async (dialog) => {
+  console.log(dialog.message());
+  await dialog.accept();
+});
+
+await button.click();
+page.once() → Pehle "dialog" event listener register karta hai.
+Callback function → Abhi execute nahi hota.
+button.click() → Button click hota hai.
+"dialog" event → Dialog open hone par trigger hota hai.
+Callback function → Playwright automatically call karta hai aur Dialog object pass karta hai.
+dialog.accept() → Dialog ko accept karta hai. */
