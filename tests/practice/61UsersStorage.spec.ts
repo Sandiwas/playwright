@@ -7,7 +7,6 @@ async function saveAdminStorage(usename: string, password: string, filePath: str
 
   // Login
   await page.goto("https://sdetqa.vercel.app/login_app");
-
   await page.getByRole("textbox", { name: "Username" }).fill(usename);
   await page.getByRole("textbox", { name: "Password" }).fill(password);
 
