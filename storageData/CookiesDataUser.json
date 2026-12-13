@@ -5,7 +5,7 @@
       "value": "authenticated",
       "domain": "sdetqa.vercel.app",
       "path": "/",
-      "expires": 1796652928,
+      "expires": 1797707579,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
@@ -15,7 +15,7 @@
       "value": "testuser",
       "domain": "sdetqa.vercel.app",
       "path": "/",
-      "expires": 1796652928,
+      "expires": 1797707579,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
