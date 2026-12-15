@@ -1,29 +1,31 @@
+
 import { test, devices, webkit } from "@playwright/test";
 
-test("Emulation and simulation test take gloabl broser ", async ({ browser }) => {
+// 1. Uses browser fixture from Playwright configuration
+test("Mobile emulation using browser fixture", async ({ browser }) => {
   const context = await browser.newContext({ ...devices["iPhone 7"] });
   const page = await context.newPage();
+
   await page.goto("https://www.google.com/");
   await page.waitForTimeout(3000);
+
+  await context.close();
 });
 
-test("Emulation and simulation test take set browser on test ", async () => {
+// 2. Launches WebKit browser explicitly
+test("Mobile emulation using explicitly launched WebKit browser", async () => {
   const browser = await webkit.launch();
   const context = await browser.newContext({ ...devices["iPhone 7"] });
   const page = await context.newPage();
+
   await page.goto("https://www.google.com/");
   await page.waitForTimeout(3000);
+
+  await browser.close();
 });
 
-// We are using Emulator setup from playwright.config.ts file.
-/*
-{
-      name: 'Mobile Safari',
-      use: { ...devices['iPhone 15'] },
-    }
-*/
-
-test("Emulation and simulation test global level", async ({ page }) => {
+// 3. Uses mobile emulation configured in playwright.config.ts
+test("Mobile emulation using project configuration", async ({ page }) => {
   await page.goto("https://www.google.com/");
   await page.waitForTimeout(3000);
 });
