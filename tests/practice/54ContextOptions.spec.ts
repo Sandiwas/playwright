@@ -25,3 +25,23 @@ test("page option demo", async ({ page }) => {
   await page.goto("https://www.google.com/");
   await page.waitForTimeout(5000);
 });
+
+/* 
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+
+  use: {
+    browserName: 'chromium',
+    headless: false,
+    viewport: null,
+
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+    trace: 'retain-on-failure',
+
+    locale: 'en-IN',
+    timezoneId: 'Asia/Kolkata',
+    ignoreHTTPSErrors: true
+  }
+ */
