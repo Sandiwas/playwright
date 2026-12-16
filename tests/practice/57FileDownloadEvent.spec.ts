@@ -14,7 +14,7 @@ test("File download", async ({ page }) => {
   // save the file in the custom path
   //const downloadPath = "downloads/sample.txt"   // Staticc name (if you know the name)
   //const downloadPath="downloads/"+download.suggestedFilename() // Dynamic file name - appoach 1
-  const downloadedFilepath = `udownloads/${download.suggestedFilename()}`;
+  const downloadedFilepath = `uploads/${download.suggestedFilename()}`;
 
   // save the file in the custom path
   await download.saveAs(downloadedFilepath);
@@ -69,12 +69,8 @@ test("Open PDF", async ({ page }) => {
   await page.close();
 });
 
-
-
 //3 tests : serial mode (default) 1 browser -  3 context (playwright 3 tests me 1 browser create hoga
 // (because uske sath 1 worker (menas 1 browser 1 worker )) and 3 context open hoga )
-
-
 
 //3 tests : parallel mode me 3 browser - 3 workers -  ()
 
@@ -85,7 +81,7 @@ test("Open PDF", async ({ page }) => {
 
 // Aur 3 tests serial run ho rahe hain, toh normally:
 // Worker 1 → Browser 1 → context -1  Test 1
-// Worker 1 → Browser 1 → contest -2 Test 2 
+// Worker 1 → Browser 1 → contest -2 Test 2
 // Worker 1 → Browser 1 → context -3  Test 3
 
 // Execution flow:
