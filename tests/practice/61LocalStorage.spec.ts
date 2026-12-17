@@ -54,9 +54,15 @@ async function saveCooieStorage(usename: string, password: string, filePath: str
  //await saveLocalStorage("admin", "admin123", "./storageData/localData.json");
 //await  saveCooieStorage("admin", "admin123", "./storageData/CookiesData.json");
 
-await saveLocalStorage("testuser", "testuser123", "./storageData/localDataUser.json");
-await saveCooieStorage("testuser", "testuser123", "./storageData/CookiesDataUser.json");
+await saveLocalStorage("testuser", "testuser123", "storageData/localDataUser.json");
+await saveCooieStorage("testuser", "testuser123", "storageData/CookiesDataUser.json");
 
 // waitForSelector() → String selector leta hai.
 // locator.waitFor() → Locator object par kaam karta hai.
 // Modern Playwright me expect(locator).toBeVisible() prefer kiya jata hai. ✅
+
+
+
+// - File load hone par function call hota hai.
+// - Playwright Test runner ise normal test case ke roop mein register nahi karta.
+// Playwright mein test discovery, test registration aur test execution alag-alag steps hain.
