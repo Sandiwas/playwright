@@ -1,0 +1,13 @@
+playwright/
+│
+├── pages/
+│   ├── CartPage.ts
+│   ├── HomePage.ts
+│   ├── LoginPage.ts
+│   └── SignUpPage.ts
+│
+├── fixtures/
+│   └── customFixtures.ts
+│
+└── tests/
+    └── customFixture.spec.ts
