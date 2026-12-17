@@ -20,7 +20,7 @@ async function saveStorage(username: string, password: string) {
 
   // Read all Session Storage data
   const sessionStorageData = await page.evaluate(() => {
-    return sessionStorage;
+    return { ...sessionStorage};
   });
 
   // Save Session Storage to file
