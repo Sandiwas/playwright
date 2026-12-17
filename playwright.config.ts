@@ -124,12 +124,16 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+
+      // locae chrome lunch hoga channel :'chrome he '
       name: "chromium",
       use: {
         browserName: "chromium",
         channel: "chrome",
       },
     },
+
+    
     // {
     //   name: "firefox",
     //   use: {
