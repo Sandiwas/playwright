@@ -1,9 +1,9 @@
 import { Page, Locator, expect } from "@playwright/test";
+import { test } from "node:test";
 
 export class CartPage {
-
   private readonly page: Page;
-  
+
   private readonly productRows: Locator;
   private readonly productNameCell: Locator;
   private readonly productPriceCell: Locator;
@@ -22,6 +22,7 @@ export class CartPage {
   }
 
   async isProductInCart(productName: string): Promise<boolean> {
+    await this.page.waitForTimeout(2000);
     const products = await this.productNameCell.all();
 
     for (const product of products) {
