@@ -16,33 +16,34 @@ test("basic GET request", async ({ request }) => {
   const responseBody = await response.json();
   console.log(responseBody);
   expect(responseBody.id).toBe(1);
+
+    expect(responseBody.userId).toBe(1);
+    expect(responseBody.title).toBeTruthy();
+    expect(responseBody.body).toBeTruthy();
+
+    expect(responseBody).toMatchObject({
+      userId: 1,
+      id: 1,
+      title: "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
+      body:
+        "quia et suscipit\n" +
+        "suscipit recusandae consequuntur expedita et cum\n" +
+        "reprehenderit molestiae ut ut quas totam\n" +
+        "nostrum rerum est autem sunt rem eveniet architecto",
+    });
 });
 
 // 2: GET with Query Parameters
-
+//https://jsonplaceholder.typicode.com/posts?userId=1
 test("GET with query parameters", async ({ request }) => {
-  const response = await request.get("https://jsonplaceholder.typicode.com/posts/1", { params: { id: 1 } });
+  const response = await request.get("https://jsonplaceholder.typicode.com/posts/", { params: { userId: 1 } });
 
   expect(response.ok()).toBeTruthy();
   expect(response.status()).toBe(200);
   const responseBody = await response.json();
   console.log(responseBody);
 
-  expect(responseBody.id).toBe(1);
-  expect(responseBody.userId).toBe(1);
-  expect(responseBody.title).toBeTruthy();
-  expect(responseBody.body).toBeTruthy();
 
-  expect(responseBody).toMatchObject({
-    userId: 1,
-    id: 1,
-    title: "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
-    body:
-      "quia et suscipit\n" +
-      "suscipit recusandae consequuntur expedita et cum\n" +
-      "reprehenderit molestiae ut ut quas totam\n" +
-      "nostrum rerum est autem sunt rem eveniet architecto",
-  });
 });
 
 // 3: POST Request
@@ -66,6 +67,9 @@ test("POST request", async ({ request }) => {
   expect(response.statusText()).toBe("Created");
   expect(responseBody).toHaveProperty("id");
   console.log("Id genereted ", responseBody.id);
+  expect(responseBody.id).toBe(101);
+
+  expect(responseBody).toMatchObject(requestBody)
 });
 
 // 4: PUT Request
